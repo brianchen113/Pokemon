@@ -62,7 +62,6 @@ if typemon == "Please":
 elememon(0, len(data))
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
 import re
-listmon = []
 searchmon = str(input("Search the name or part of the name of pokemon you want to see. Capitalize the first letter only. "))
 def findmon(x):
     something = re.escape(x)
