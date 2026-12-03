@@ -72,7 +72,7 @@ def findmon(x):
 
 resultmon = findmon(searchmon)
 if resultmon:
-    print(resultmon)
+    print(', '.join(map(str, resultmon)))
 else:
     print("No pokemon was found. ")
 
@@ -85,5 +85,5 @@ def movemon(x, y):
             for i in range(0, len(tada)):
                     if tada[i]['type'] in data[item]['type']:
                         namemon.append(tada[i]['ename'])
-            print(f"Because the type of {data[item]['name']['english']} is {data[item]['type']}, its possible moves are {namemon}. ")
+            print(f"Because the type of {data[item]['name']['english']} is {', '.join(map(str, data[item]['type']))}, its possible moves are {', '.join(map(str, namemon))}. ")
 movemon(0, len(data))
