@@ -91,5 +91,5 @@ def movemon(x, y):
             for i in range(0, len(tada)):
                     if tada[i]['type'] in data[item]['type']:
                         namemon.append(tada[i]['ename'])
-            print(f"Because the type of {data[item]['name']['english']} is {data[item]['type']}, its possible moves are {namemon}. ")
+            print(f"Because the type of {data[item]['name']['english']} is {data[item]['type']}, its possible moves are {namemon}. ", sep=", ")
 movemon(0, len(data))
