@@ -2,11 +2,9 @@ import json
 ## Open the JSON file of pokemon data
 pokedex = open("./pokedex.json", encoding="utf8")
 moves = open("./moves.json", encoding="utf8")
-types = open("./types.json", encoding="utf8")
 ## create variable "data" that represents the enitre pokedex list
 data = json.load(pokedex)
 tada = json.load(moves)
-atad = json.load(types)
 # Create a function that will take the data from the JSON file and you will iterate through the list of pokemon and print each pokemons name.
 def english(x, y):
     for i in range(x, y):
@@ -28,12 +26,12 @@ def french(x, y):
 choicemon = str(input("Would you like to see the names of the pokemon in English, Chinese, Japanese, or French? Capitalize the first letter only. "))
 if choicemon == "English":
     english(0, len(data))
-    if choicemon == "Chinese":
-        chinese(0, len(data))
-        if choicemon == "Japanese":
-            japanese(0, len(data))
-            if choicemon == "French":
-                french(0, len(data))
+if choicemon == "Chinese":
+    chinese(0, len(data))
+if choicemon == "Japanese":
+    japanese(0, len(data))
+if choicemon == "French":
+    french(0, len(data))
 # Develop a function that creates a new list of pokemon based on the type the user searched for. If no pokemon was found of that type inform the user
 nothing = []
 nothing_again = []
@@ -55,12 +53,8 @@ def elememon_again(x, y):
     if nothing_again == []:
         print("No pokemon was found. ")
 
-def typimon(x, y):
-    for i in range(x, y):
-        print(atad[i]["english"])
-
 if typemon == "Please":
-    typimon(0, len(atad))
+    print("Normal, Fighting, Flying, Poison, Ground, Rock, Bug, Ghost, Steel, Fire, Water, Grass, Electric, Psychic, Ice, Dragon, Dark, Fairy. ")
     typemon_again = str(input("What type of pokemon would you like to see? Capitalize the first letter only. "))
     elememon_again(0, len(data)) 
 
@@ -78,7 +72,7 @@ def findmon(x):
 
 resultmon = findmon(searchmon)
 if resultmon:
-    print(resultmon)
+    print(', '.join(map(str, resultmon)))
 else:
     print("No pokemon was found. ")
 
@@ -91,5 +85,5 @@ def movemon(x, y):
             for i in range(0, len(tada)):
                     if tada[i]['type'] in data[item]['type']:
                         namemon.append(tada[i]['ename'])
-            print(f"Because the type of {data[item]['name']['english']} is {data[item]['type']}, its possible moves are {namemon}. ")
+            print(f"Because the type of {data[item]['name']['english']} is {', '.join(map(str, data[item]['type']))}, its possible moves are {', '.join(map(str, namemon))}. ")
 movemon(0, len(data))
