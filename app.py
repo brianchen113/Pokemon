@@ -2,15 +2,23 @@ import json
 ## Open the JSON file of pokemon data
 pokedex = open("./pokedex.json", encoding="utf8")
 moves = open("./moves.json", encoding="utf8")
+types = open("./types.json", encoding="utf8")
+items = open("./items.json", encoding="utf8")
 ## create variable "data" that represents the enitre pokedex list
 data = json.load(pokedex)
 tada = json.load(moves)
+atad = json.load(types)
+adat = json.load(items)
 # Create a function that will take the data from the JSON file and you will iterate through the list of pokemon and print each pokemons name.
+def startmon(x, y):
+    for i in range(x, y):
+        print(data[i])
+startmon(0, len(data))
+# Add a language choice feature and print the pokemons name based on the user input
 def english(x, y):
     for i in range(x, y):
         print(data[i]["name"]['english'])
-english(0, len(data))
-# Add a language choice feature and print the pokemons name based on the user input
+
 def japanese(x, y):
     for i in range(x, y):
         print(data[i]["name"]['japanese'])
@@ -53,8 +61,12 @@ def elememon_again(x, y):
     if nothing_again == []:
         print("No pokemon was found. ")
 
+def pleasemon(x, y):
+    for i in range(x, y):
+        print(atad[i]["english"])
+
 if typemon == "Please":
-    print("Normal, Fighting, Flying, Poison, Ground, Rock, Bug, Ghost, Steel, Fire, Water, Grass, Electric, Psychic, Ice, Dragon, Dark, Fairy. ")
+    pleasemon(0, len(atad))
     typemon_again = str(input("What type of pokemon would you like to see? Capitalize the first letter only. "))
     elememon_again(0, len(data)) 
 
@@ -86,4 +98,6 @@ def movemon(x, y):
                     if tada[i]['type'] in data[item]['type']:
                         namemon.append(tada[i]['ename'])
             print(f"Because the type of {data[item]['name']['english']} is {', '.join(map(str, data[item]['type']))}, its possible moves are {', '.join(map(str, namemon))}. ")
+    if namemon == []:
+        print("No pokemon was found. ")
 movemon(0, len(data))
