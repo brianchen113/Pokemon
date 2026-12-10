@@ -75,12 +75,9 @@ elememon(0, len(data))
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
 def findmon(x):
     x = x.lower()
-    matchmon = []
     for pokemon in data:
-        if x in data[pokemon]["name"]["english"]:
-            matchmon.append(pokemon)
-    return matchmon
-
+        if x in pokemon["name"]['english']:
+            print(pokemon["name"]['english'])
 searchmon = str(input("Search the name or part of the name of pokemon you want to see. Capitalize the first letter only. "))
 findmon(searchmon)
 
