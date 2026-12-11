@@ -70,7 +70,6 @@ if typemon == "Please":
     typemon_again = str(input("What type of pokemon would you like to see? Capitalize the first letter only. "))
     elememon_again(0, len(data)) 
 
-
 elememon(0, len(data))
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
 def findmon(x):
@@ -80,7 +79,6 @@ def findmon(x):
             print(pokemon["name"]['english'])
 searchmon = str(input("Search the name or part of the name of pokemon you want to see. Capitalize the first letter only. "))
 findmon(searchmon)
-
 
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
 namemon = []
@@ -95,3 +93,4 @@ def movemon(x, y):
     if namemon == []:
         print("No pokemon was found. ") 
 movemon(0, len(data))
+
